@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestion des utilisateurs</title>
+  <link rel="stylesheet" href="STYLE.css">
+</head>
+<body>
+  <h1>Gestion des utilisateurs</h1>
+
+  <form id="userForm">
+    <label for="nom">Nom :</label>
+    <input id="nom" type="text" required>
+
+    <label for="email">E-mail :</label>
+    <input id="email" type="email" required>
+
+    <label for="role">Rôle :</label>
+    <select id="role">
+      <option value="User">User</option>
+      <option value="Admin">Admin</option>
+    </select>
+
+    <button type="submit">Ajouter l’utilisateur</button>
+  </form>
+
+  <ul id="users"></ul>
+
+  <script src="utilisateurs.js"></script>
+</body>
+</html>

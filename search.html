@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rechercher — CinéVillage</title>
+  <link rel="stylesheet" href="STYLE.css">
+  <script src="search.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>CinéVillage</h1>
+    <nav aria-label="Navigation principale">
+      <a href="index.html">Accueil</a>
+      <a href="search.html" aria-current="page">Rechercher</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Quel film ou quelle série cherches-tu ?</h2>
+
+    <form id="search-form">
+      <label for="search-input">Titre du film ou de la série</label>
+      <input
+        id="search-input"
+        name="q"
+        type="search"
+        placeholder="Exemple : Lucifer"
+      >
+      <button type="submit">Rechercher</button>
+    </form>
+
+    <p id="search-status" role="status" aria-live="polite">
+      Écris un titre pour commencer.
+    </p>
+    <section id="search-results" aria-label="Résultats de recherche"></section>
+  </main>
+</body>
+</html>

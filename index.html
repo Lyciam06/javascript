@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CinéVillage</title>
+  <link rel="stylesheet" href="STYLE.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>CinéVillage</h1>
+    <nav aria-label="Navigation principale">
+      <a href="index.html">Accueil</a>
+      <a href="search.html">Rechercher un film</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Les films à l’affiche</h2>
+    <p>Découvrez les films proposés par notre cinéma.</p>
+
+    <section id="film-list">
+      <h2>Notre sélection</h2>
+      <p id="home-status" role="status" aria-live="polite">
+        Chargement des films…
+      </p>
+      <button id="load-more" type="button" hidden>Charger plus de films</button>
+    </section>
+  </main>
+</body>
+</html>
