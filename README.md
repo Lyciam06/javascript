@@ -12,7 +12,10 @@ Site web de cinéma réalisé en HTML, CSS et JavaScript. Les films et leurs inf
 
 Ouvrir `index.html` avec Live Server dans Visual Studio Code.
 
-Une clé API OMDb est nécessaire pour charger les films. Elle est configurée dans les fichiers JavaScript du projet.
+Une clé API OMDb est nécessaire pour charger les films. Elle n’est pas dans le dépôt : le fichier `config.js` est ignoré par Git.
+
+1. Copier `config.example.js` et renommer la copie en `config.js`.
+2. Remplacer `TA_CLE_OMDB_ICI` par sa clé OMDb (gratuite sur https://www.omdbapi.com/apikey.aspx).
 
 ## Dépôt GitHub
 

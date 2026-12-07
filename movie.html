@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Détails du film — CinéVillage</title>
   <link rel="stylesheet" href="STYLE.css">
+  <script src="config.js" defer></script>
+  <script src="theme.js" defer></script>
   <script src="movie.js" defer></script>
 </head>
 <body>
@@ -14,12 +16,17 @@
       <a href="index.html">Accueil</a>
       <a href="search.html">Rechercher</a>
     </nav>
+    <button id="theme-toggle" type="button">Mode clair</button>
   </header>
 
   <main>
-    <a href="search.html">← Retour à la recherche</a>
+    <a class="back-link" href="search.html"><span aria-hidden="true">←</span> Retour</a>
     <p id="movie-status" role="status" aria-live="polite">Chargement du film…</p>
     <article id="movie-details"></article>
   </main>
+  <footer>
+    <p>&copy; 2026 CinéVillage — Tous droits réservés</p>
+    <p>Données des films fournies par <a href="https://www.omdbapi.com/" target="_blank" rel="noopener noreferrer">OMDb API</a></p>
+  </footer>
 </body>
 </html>

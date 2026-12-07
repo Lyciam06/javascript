@@ -1,6 +1,77 @@
-const API_KEY = "458de2c5";
 const status = document.querySelector("#movie-status");
 const details = document.querySelector("#movie-details");
+const afficheParDefaut = "https://placehold.co/300x450?text=Affiche+indisponible";
+
+function creer(balise, texte, classe) {
+  const element = document.createElement(balise);
+  if (texte) element.textContent = texte;
+  if (classe) element.className = classe;
+  return element;
+}
+
+function creerInfo(libelle, valeur) {
+  const ligne = creer("p", "", "movie-fact");
+  ligne.append(creer("strong", `${libelle} : `), valeur);
+  return ligne;
+}
+
+function afficherFilm(film) {
+  document.title = `${film.Title} — CinéVillage`;
+  details.replaceChildren();
+
+  const afficheUrl = film.Poster && film.Poster !== "N/A" ? film.Poster : afficheParDefaut;
+  details.style.setProperty("--poster", `url("${afficheUrl}")`);
+
+  const poster = creer("img", "", "movie-poster");
+  poster.src = afficheUrl;
+  poster.alt = `Affiche du film ${film.Title}`;
+  poster.addEventListener("error", () => { poster.src = afficheParDefaut; }, { once: true });
+
+  const infos = creer("div", "", "movie-info");
+
+  const title = creer("h2", film.Title);
+
+  const meta = [film.Year, film.Runtime, film.Rated]
+    .filter((valeur) => valeur && valeur !== "N/A")
+    .join(" · ");
+
+  const genres = creer("ul", "", "movie-genres");
+  if (film.Genre && film.Genre !== "N/A") {
+    film.Genre.split(", ").forEach((genre) => genres.append(creer("li", genre)));
+  }
+
+  const plotTitle = creer("h3", "Résumé");
+  const plot = creer("p", film.Plot !== "N/A" ? film.Plot : "Résumé non disponible.", "movie-plot");
+
+  const dvdDate = !film.DVD || film.DVD === "N/A"
+    ? "Non communiquée"
+    : new Date(film.DVD).toLocaleDateString("fr-FR");
+
+  infos.append(
+    title,
+    creer("p", meta, "movie-meta"),
+    genres,
+    plotTitle,
+    plot,
+    creerInfo("Réalisateur", film.Director),
+    creerInfo("Acteurs", film.Actors),
+    creerInfo("Sortie DVD", dvdDate)
+  );
+
+  if (film.Ratings?.length) {
+    const ratings = creer("ul", "", "movie-ratings");
+
+    film.Ratings.forEach((rating) => {
+      const note = creer("li");
+      note.append(creer("strong", rating.Value), creer("span", rating.Source));
+      ratings.append(note);
+    });
+
+    infos.append(creer("h3", "Notes"), ratings);
+  }
+
+  details.append(poster, infos);
+}
 
 async function chargerFilm() {
   const id = new URLSearchParams(window.location.search).get("id");
@@ -25,48 +96,7 @@ async function chargerFilm() {
       return;
     }
 
-    document.title = `${film.Title} — CinéVillage`;
-    details.replaceChildren();
-
-    const poster = document.createElement("img");
-    poster.src = film.Poster !== "N/A" ? film.Poster : "";
-    poster.alt = `Affiche du film ${film.Title}`;
-
-    const title = document.createElement("h2");
-    title.textContent = film.Title;
-
-    const genre = document.createElement("p");
-    genre.textContent = `Genre : ${film.Genre}`;
-
-    const plotTitle = document.createElement("h3");
-    plotTitle.textContent = "Résumé";
-
-    const plot = document.createElement("p");
-    plot.textContent = film.Plot;
-
-    const actors = document.createElement("p");
-    actors.textContent = `Acteurs : ${film.Actors}`;
-
-    const dvd = document.createElement("p");
-    const dvdDate = film.DVD === "N/A"
-      ? "Non communiquée"
-      : new Date(film.DVD).toLocaleDateString("fr-FR");
-    dvd.textContent = `Sortie DVD : ${dvdDate}`;
-
-    details.append(poster, title, genre, plotTitle, plot, actors, dvd);
-
-    if (film.Ratings?.length) {
-      const ratingsTitle = document.createElement("h3");
-      ratingsTitle.textContent = "Notes";
-      details.append(ratingsTitle);
-
-      film.Ratings.forEach((rating) => {
-        const line = document.createElement("p");
-        line.textContent = `${rating.Source} : ${rating.Value}`;
-        details.append(line);
-      });
-    }
-
+    afficherFilm(film);
     status.textContent = "";
   } catch {
     status.textContent = "Erreur de connexion à OMDb. Vérifie ta clé API.";

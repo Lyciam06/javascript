@@ -1,0 +1,1 @@
+const API_KEY = "TA_CLE_OMDB_ICI";

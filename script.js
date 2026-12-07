@@ -1,12 +1,16 @@
-const API_KEY = "458de2c5";
-
 const films = [
   { titre: "Interstellar", resume: "Un voyage de science-fiction au-delà des étoiles." },
   { titre: "Dune", resume: "Une aventure épique sur la planète Arrakis." },
   { titre: "Avatar", resume: "Une découverte extraordinaire sur une planète lointaine." },
   { titre: "Inception", resume: "Un voleur s’introduit dans les rêves." },
   { titre: "The Matrix", resume: "Un homme découvre la vérité sur le monde qui l’entoure." },
-  { titre: "Titanic", resume: "Une histoire d’amour à bord d’un célèbre paquebot." }
+  { titre: "Titanic", resume: "Une histoire d’amour à bord d’un célèbre paquebot." },
+  { titre: "Gladiator", resume: "Un général romain trahi devient gladiateur." },
+  { titre: "Joker", resume: "La naissance d’un des méchants les plus célèbres." },
+  { titre: "Coco", resume: "Un garçon voyage au pays des morts pour suivre sa passion." },
+  { titre: "Jurassic Park", resume: "Un parc rempli de dinosaures devient incontrôlable." },
+  { titre: "The Lion King", resume: "Un jeune lion doit reprendre sa place de roi." },
+  { titre: "Spider-Man", resume: "Un adolescent reçoit des pouvoirs d’araignée." }
 ];
 
 const section = document.querySelector("#film-list");

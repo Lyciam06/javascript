@@ -1,4 +1,3 @@
-const API_KEY = "458de2c5";
 const form = document.querySelector("#search-form");
 const input = document.querySelector("#search-input");
 const status = document.querySelector("#search-status");
