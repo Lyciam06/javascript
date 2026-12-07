@@ -39,7 +39,9 @@ async function chargerFilms() {
       const resume = document.createElement("p");
       const lien = document.createElement("a");
 
-      affiche.src = film.Poster !== "N/A" ? film.Poster : "";
+      const afficheParDefaut = "https://placehold.co/300x450?text=Affiche+indisponible";
+affiche.src = film.Poster && film.Poster !== "N/A" ? film.Poster : afficheParDefaut;
+affiche.addEventListener("error", () => { affiche.src = afficheParDefaut; }, { once: true });
       affiche.alt = `Affiche du film ${film.Title}`;
       titre.textContent = film.Title;
       resume.textContent = filmChoisi.resume;
